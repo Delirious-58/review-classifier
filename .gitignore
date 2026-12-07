@@ -1,0 +1,8 @@
+target/
+data/
+.idea/
+.DS_Store
+*.iml
+*.log
+*.xlsx.inspect.ndjson
+.validation-tools/
