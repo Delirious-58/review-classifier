@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "scope": "Maven test classpath; runtime and test libraries, excluding build plugins",
+  "artifacts": [
+    {
+      "groupId": "com.fasterxml.jackson.core",
+      "artifactId": "jackson-annotations",
+      "version": "2.17.3",
+      "sha256": "2747f60343783a6ec8a68405c7c839fa0bbe30ee4e2459d21a1ac3b7365e1ed5"
+    },
+    {
+      "groupId": "com.fasterxml.jackson.core",
+      "artifactId": "jackson-core",
+      "version": "2.17.3",
+      "sha256": "19e03ee71f00a86255fa3c980560b231e1305486f6482c905601209014f5870c"
+    },
+    {
+      "groupId": "com.fasterxml.jackson.core",
+      "artifactId": "jackson-databind",
+      "version": "2.17.3",
+      "sha256": "93b13e709a0b620de42019180a75bc1fc4885c81fe5b6087a4aa248f91fb9a95"
+    },
+    {
+      "groupId": "org.apiguardian",
+      "artifactId": "apiguardian-api",
+      "version": "1.1.2",
+      "sha256": "b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
+    },
+    {
+      "groupId": "org.junit.jupiter",
+      "artifactId": "junit-jupiter",
+      "version": "5.10.3",
+      "sha256": "e6fc09f881eba8b8d8a7660a6c7f4d582fa7881f306136afe2d82964a2e7c22f"
+    },
+    {
+      "groupId": "org.junit.jupiter",
+      "artifactId": "junit-jupiter-api",
+      "version": "5.10.3",
+      "sha256": "6efe6e01ca1ff79b7bf4c6f1eed0b29292e166c27eaf7b00ac981a14d4de61aa"
+    },
+    {
+      "groupId": "org.junit.jupiter",
+      "artifactId": "junit-jupiter-engine",
+      "version": "5.10.3",
+      "sha256": "bbd3ce8dc11e9925071ef9691d68af1ab6e712faa6851f7c5275bc8aafc88673"
+    },
+    {
+      "groupId": "org.junit.jupiter",
+      "artifactId": "junit-jupiter-params",
+      "version": "5.10.3",
+      "sha256": "7c3ed8cefb12496b76c53c3da986ea8f0bf3f426781869475551ae3a506c1ad8"
+    },
+    {
+      "groupId": "org.junit.platform",
+      "artifactId": "junit-platform-commons",
+      "version": "1.10.3",
+      "sha256": "9787f04d49db59397cdd7555d421a5bd2d1445666997d327b94f85e38bed57f1"
+    },
+    {
+      "groupId": "org.junit.platform",
+      "artifactId": "junit-platform-engine",
+      "version": "1.10.3",
+      "sha256": "df7c32bf75cf47c4c8ddd1942091027947a7d765d30b731fe00830115fafa133"
+    },
+    {
+      "groupId": "org.opentest4j",
+      "artifactId": "opentest4j",
+      "version": "1.3.0",
+      "sha256": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
+    }
+  ]
+}

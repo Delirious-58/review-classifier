@@ -2,7 +2,7 @@
   "java": "OpenJDK 17.0.21.1 Homebrew aarch64",
   "maven": "3.10.2",
   "build": "SUCCESS",
-  "build_finished_moscow": "2026-12-07T12:43:38+03:00",
+  "verification_date": "2026-12-07",
   "suites": [
     {
       "name": "university.innopolis.reviews.ConfigAndArchitectureTest",
@@ -20,7 +20,14 @@
     },
     {
       "name": "university.innopolis.reviews.HttpIntegrationTest",
-      "tests": 23,
+      "tests": 37,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "university.innopolis.reviews.StartupIntegrationTest",
+      "tests": 3,
       "failures": 0,
       "errors": 0,
       "skipped": 0
@@ -34,7 +41,7 @@
     }
   ],
   "totals": {
-    "tests": 45,
+    "tests": 62,
     "failures": 0,
     "errors": 0,
     "skipped": 0

@@ -1,0 +1,16 @@
+original/ReviewClassifier.java:15: warning: [unchecked] unchecked cast
+            weights = (Map<String, Double>) ois.readObject();
+                                                          ^
+  required: Map<String,Double>
+  found:    Object
+original/ReviewClassifier.java:32: error: unreported exception IOException; must be caught or declared to be thrown
+        FileWriter fw = new FileWriter(LOG_PATH, true);
+                        ^
+original/ReviewClassifier.java:33: error: unreported exception IOException; must be caught or declared to be thrown
+        fw.write(reviewText + " | " + result + "\n");
+                ^
+original/ReviewClassifier.java:34: error: unreported exception IOException; must be caught or declared to be thrown
+        fw.close();
+                ^
+3 errors
+1 warning

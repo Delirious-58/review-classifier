@@ -18,8 +18,10 @@ public final class JsonlFileSink implements Ports.ResultStore, Ports.CriticalRev
         this.path = path.toAbsolutePath().normalize();
         this.json = json;
         Files.createDirectories(this.path.getParent());
-        try (var ignored = Files.newBufferedWriter(this.path, StandardCharsets.UTF_8,
-                StandardOpenOption.CREATE, StandardOpenOption.APPEND)) { /* Fail fast on unwritable path. */ }
+        try (var probe = Files.newBufferedWriter(this.path, StandardCharsets.UTF_8,
+                StandardOpenOption.CREATE, StandardOpenOption.APPEND)) {
+            probe.flush();
+        }
     }
 
     private synchronized void append(ClassificationRecord record) {

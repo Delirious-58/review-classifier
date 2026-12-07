@@ -8,11 +8,13 @@
     "Required coursework artifacts and delivery instructions exist"
   ],
   "java_compilation": "PASSED_USER_BUILD",
-  "junit_tests": "PASSED_45_TESTS",
+  "junit_tests": "PASSED_62_TESTS_LOCAL_AUDIT",
   "http_runtime": "PASSED_LOCAL_JAR_CHECK",
   "load_test": "PASSED_600_REQUESTS",
   "github_publication": "DONE",
   "openapi_full_validation": "PASSED_IN_GITHUB_ACTIONS",
   "mermaid_validation": "PASSED_IN_GITHUB_ACTIONS_AND_PREVIEW",
-  "ci_run_url": "https://github.com/Delirious-58/review-classifier/actions/runs/47801420358"
+  "ci_run_url": "https://github.com/Delirious-58/review-classifier/actions/runs/47801420358",
+  "javac_lint": "PASSED_ZERO_WARNINGS_WITH_WERROR",
+  "dependencies_snapshot": "PASSED_11_JARS"
 }
