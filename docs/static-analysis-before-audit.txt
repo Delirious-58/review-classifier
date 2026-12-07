@@ -1,0 +1,7 @@
+src/main/java/university/innopolis/reviews/adapters/outbound/InfrastructureException.java:3: warning: [serial] serializable class InfrastructureException has no definition of serialVersionUID
+public final class InfrastructureException extends RuntimeException {
+             ^
+src/main/java/university/innopolis/reviews/adapters/outbound/JsonlFileSink.java:21: warning: [try] auto-closeable resource ignored is never referenced in body of corresponding try statement
+        try (var ignored = Files.newBufferedWriter(this.path, StandardCharsets.UTF_8,
+                 ^
+2 warnings

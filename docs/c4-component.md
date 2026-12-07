@@ -4,7 +4,7 @@
 C4Component
   Container_Ext(client, "Клиент магазина", "HTTP/JSON", "Отправляет отзывы")
   Container_Boundary(api, "API Service") {
-    Component(controller, "ReviewHandler", "Входной адаптер", "JSON, валидация, ошибки HTTP")
+    Component(controller, "ReviewServer.handle", "Входной адаптер", "JSON, валидация, ошибки HTTP")
     Component(usecase, "ClassifyReview", "Application", "Оркестрирует обработку")
     Component(model, "DictionaryModel", "Model port", "Неизменяемые веса, одна загрузка")
     Component(store, "JsonlFileSink: results", "ResultStore port", "Метаданные результатов")
@@ -17,8 +17,8 @@ C4Component
   Rel(usecase, model, "3. predict(text)", "Ports.Model")
   Rel(usecase, store, "4. save(record)", "Ports.ResultStore")
   Rel(usecase, queue, "5. enqueue(record), если critical", "Ports.CriticalReviewQueue")
-  Rel(usecase, audit, "6. success(UUID) или failure(UUID)", "Ports.Audit")
-  Rel(usecase, metrics, "7. record(success, duration)", "Ports.Metrics")
+  Rel(usecase, metrics, "6. record(success, duration)", "Ports.Metrics")
+  Rel(usecase, audit, "7. record(UUID, code, duration)", "Ports.Audit")
 ```
 
 До шага 2 контроллер проверяет размер тела, Content-Type, синтаксис и типы JSON, обязательные поля и ограничения длины. Ошибки 400 не вызывают сценарий. Счётчики бизнес-обработки считают вызовы сценария; отклонённые на HTTP-границе запросы отражаются отдельным безопасным логом, а не подменяют число классификаций.

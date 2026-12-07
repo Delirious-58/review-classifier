@@ -65,15 +65,15 @@
 
 | Требование | Критерий / тест | Будущий компонент | Задача |
 |---|---|---|---|
-| FR-01 | HTTP 200 и схема ответа | ReviewHandler, JsonCodec | BL-06 |
+| FR-01 | HTTP 200 и схема ответа | ReviewServer.handle, JsonCodec | BL-06 |
 | FR-02, FR-03 | Ошибочные JSON, поля и границы длины | Review, JsonCodec | BL-06, BL-10 |
 | FR-04 | Положительная/отрицательная/нулевая сумма, регистр, пунктуация | DictionaryModel | BL-04, BL-10 |
 | FR-05 | Все пять рейтингов и конфликт текста с оценкой | ClassifyReview | BL-05, BL-10 |
 | FR-06 | Метаданные сохранены до успешного ответа | ResultStore, JsonlFileSink | BL-07, BL-11 |
 | FR-07 | Одно событие для критического и ноль для обычного | CriticalReviewQueue, JsonlFileSink | BL-07, BL-11 |
-| FR-08 | Ошибка порта → 500 без утечки | ClassifyReview, ReviewHandler | BL-09, BL-11 |
+| FR-08 | Ошибка порта → 500 без утечки | ClassifyReview, ReviewServer.handle | BL-09, BL-11 |
 | FR-09 | health/metrics доступны, счётчики меняются | ReviewServer, Metrics | BL-08, BL-11 |
-| FR-10 | 404/405/413/415 и единая схема ошибок | ReviewHandler | BL-06, BL-11 |
+| FR-10 | 404/405/413/415 и единая схема ошибок | ReviewServer.handle | BL-06, BL-11 |
 | NFR-01 | 100 параллельных запросов, целые JSONL | JsonlFileSink | BL-07, BL-11 |
 | NFR-02 | Контрольные имя и телефон отсутствуют в логе | SafeAuditLog | BL-08, BL-11 |
 | NFR-03, NFR-05 | Запуск с временными путями, отказ на плохой конфигурации | AppConfig, Main | BL-08, BL-09 |

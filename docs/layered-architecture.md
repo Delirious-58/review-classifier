@@ -3,22 +3,34 @@
 ```mermaid
 flowchart LR
   subgraph Inbound["Входной адаптер"]
-    H["ReviewHandler: HTTP / JSON"]
+    H["ReviewServer.handle: HTTP / JSON / P-05: вход и валидация"]
   end
   subgraph App["Application"]
-    U["ClassifyReview"]
+    U["ClassifyReview / P-02: сценарий, P-06: critical"]
   end
   subgraph Core["Domain и порты"]
+    direction TB
     R["Review и ClassificationRecord"]
     P["Model / Store / Queue / Audit / Metrics"]
   end
   subgraph Outbound["Выходные адаптеры"]
-    A["DictionaryModel / JsonlFileSink / SafeAuditLog / Counters"]
+    direction TB
+    M["DictionaryModel / P-07, P-09: демословарь"]
+    S["JsonlFileSink / P-04: ошибки IO, P-08: append"]
+    L["SafeAuditLog / P-03: без текста отзыва"]
+    N["Counters: счётчики"]
+  end
+  subgraph Infrastructure["Инфраструктура"]
+    C["Main и AppConfig / P-01: настройки"]
   end
   H -->|"валидированный Review"| U
   U --> R
   U -->|"вызывает интерфейсы"| P
-  A -.->|"реализует"| P
+  M -.-> P
+  S -.-> P
+  L -.-> P
+  N -.-> P
+  C -->|"собирает зависимости"| U
 ```
 
 HTTP-контроллер зависит от Application и Domain. Application зависит только от Domain и портов. Реализации портов подключает Infrastructure в `Main`; ядро не импортирует Jackson, HTTP и файловые API.

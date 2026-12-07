@@ -1,0 +1,9 @@
+{
+  "requests": 600,
+  "target_rate_per_second": 10,
+  "elapsed_seconds": 59.91,
+  "p95_ms": 6.75,
+  "failures": 0,
+  "http_5xx": 0,
+  "passed": true
+}
