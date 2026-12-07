@@ -1,0 +1,33 @@
+[
+  {
+    "case": "smoke-critical",
+    "status": 200,
+    "response": {
+      "routingStatus": "queued",
+      "requestId": "9d1e157c-455c-4c08-aba3-92d568b53c39",
+      "reviewId": "smoke-critical",
+      "sentiment": "negative",
+      "critical": true
+    }
+  },
+  {
+    "case": "smoke-ordinary",
+    "status": 200,
+    "response": {
+      "routingStatus": "not_required",
+      "requestId": "b0c9265e-3627-4776-9a78-c94d52c77c52",
+      "reviewId": "smoke-ordinary",
+      "sentiment": "positive",
+      "critical": false
+    }
+  },
+  {
+    "case": "smoke-invalid",
+    "status": 400,
+    "response": {
+      "requestId": "2a49dff5-a113-4981-9e63-6799a1ec37b2",
+      "message": "Некорректный запрос",
+      "code": "BAD_REQUEST"
+    }
+  }
+]

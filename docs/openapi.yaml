@@ -1,0 +1,198 @@
+openapi: 3.0.3
+info:
+  title: Review Classifier API
+  version: 1.0.0
+  description: >-
+    Учебный сервис варианта 1. Демо-словарь не подтверждает accuracy 89%.
+    queued означает запись в локальную очередь, а не получение службой качества.
+servers:
+  - url: http://127.0.0.1:8080
+paths:
+  /api/v1/reviews/classify:
+    post:
+      operationId: classifyReview
+      summary: Определить тональность и критичность отзыва
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewRequest'
+            example:
+              reviewId: review-001
+              text: Товар ужасный, сломался через день!
+              rating: 1
+      responses:
+        '200':
+          description: Результат сохранён; критическое событие записано при необходимости
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+                format: uuid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassificationResponse'
+              examples:
+                critical:
+                  value:
+                    reviewId: review-001
+                    sentiment: negative
+                    critical: true
+                    routingStatus: queued
+                    requestId: 123e4567-e89b-42d3-a456-426614174000
+                ordinary:
+                  value:
+                    reviewId: review-002
+                    sentiment: positive
+                    critical: false
+                    routingStatus: not_required
+                    requestId: 123e4567-e89b-42d3-a456-426614174001
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /health:
+    get:
+      operationId: health
+      summary: Liveness процесса после успешного старта
+      responses:
+        '200':
+          description: Процесс отвечает; не проверяет внешнюю доставку
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                additionalProperties: false
+                properties:
+                  status:
+                    type: string
+                    enum: [ok]
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+  /metrics:
+    get:
+      operationId: metrics
+      summary: Счётчики вызовов бизнес-сценария
+      responses:
+        '200':
+          description: Счётчики успешных и ошибочных обработок, сумма длительности
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: |
+                review_processing_total 10
+                review_processing_errors_total 1
+                review_processing_duration_seconds_sum 0.125
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+components:
+  schemas:
+    ReviewRequest:
+      type: object
+      additionalProperties: false
+      required: [reviewId, text, rating]
+      properties:
+        reviewId:
+          type: string
+          minLength: 1
+          maxLength: 100
+          description: Стабильный ID в магазине. Лимит исходного поля, непустой после trim.
+        text:
+          type: string
+          minLength: 1
+          maxLength: 5000
+          description: >-
+            Непустой после Java trim. Ограничения длины в реализации проверяются
+            для исходного поля в UTF-16 code units (Java String.length).
+            Серверные лимиты конфигурируются; схема описывает значения по умолчанию.
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          description: Строки и дробные значения не приводятся к целому.
+    ClassificationResponse:
+      type: object
+      additionalProperties: false
+      required: [reviewId, sentiment, critical, routingStatus, requestId]
+      properties:
+        reviewId:
+          type: string
+        sentiment:
+          type: string
+          enum: [positive, negative]
+        critical:
+          type: boolean
+          description: true только для rating 1 и 2
+        routingStatus:
+          type: string
+          enum: [queued, not_required]
+          description: queued — событие сохранено локально; not_required — отзыв не критический
+        requestId:
+          type: string
+          format: uuid
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code, message, requestId]
+      properties:
+        code:
+          type: string
+          enum: [BAD_REQUEST, NOT_FOUND, METHOD_NOT_ALLOWED, PAYLOAD_TOO_LARGE, UNSUPPORTED_MEDIA_TYPE, INTERNAL_ERROR]
+        message:
+          type: string
+        requestId:
+          type: string
+          format: uuid
+  responses:
+    BadRequest:
+      description: Некорректный JSON или поля, включая неизвестные и повторяющиеся поля
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: BAD_REQUEST
+            message: Некорректный запрос
+            requestId: 123e4567-e89b-42d3-a456-426614174000
+    MethodNotAllowed:
+      description: Метод не поддерживается, заголовок Allow содержит допустимый метод
+      headers:
+        Allow:
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    PayloadTooLarge:
+      description: Тело больше настроенного лимита (по умолчанию 65536 байт)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    UnsupportedMediaType:
+      description: Content-Type не application/json (допустим параметр charset)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    InternalError:
+      description: Ошибка обработки или сохранения без технических подробностей
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: INTERNAL_ERROR
+            message: Внутренняя ошибка сервиса
+            requestId: 123e4567-e89b-42d3-a456-426614174000
