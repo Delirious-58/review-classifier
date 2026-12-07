@@ -1,19 +1,23 @@
 {
   "repository": "https://github.com/Delirious-58/review-classifier",
   "workflow": "Java checks",
-  "run": 1,
-  "run_url": "https://github.com/Delirious-58/review-classifier/actions/runs/47801420358",
-  "commit": "1829e38bc547a357d912633c2805a06559f5b116",
+  "run": 13,
+  "run_url": "https://github.com/Delirious-58/review-classifier/actions/runs/47806306378",
+  "commit": "2b110af165422b5b67f9e9df733a2024d3567cc5",
   "status": "success",
-  "job_duration_seconds": 34,
+  "job_duration_seconds": 22,
   "checks": {
-    "java_build_and_tests": "passed",
-    "openapi_full_validation": "docs/openapi.yaml is valid",
+    "java_build_and_tests": "passed: 62 tests",
+    "openapi_full_validation": "passed: Redocly spec ruleset",
     "mermaid_syntax": [
       "layered-architecture.md",
       "c4-container.md",
       "c4-component.md"
     ],
-    "github_preview": "All three diagrams rendered successfully"
-  }
+    "github_preview": "All three diagrams rendered successfully",
+    "static_analysis": "passed",
+    "dependency_snapshot": "passed: 11 JAR files"
+  },
+  "previous_run_url": "https://github.com/Delirious-58/review-classifier/actions/runs/47801420358",
+  "event": "pull_request"
 }

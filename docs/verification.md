@@ -30,3 +30,7 @@
 Сводка повторного аудита: DomainTest — 13, UseCaseTest — 5, ConfigAndArchitectureTest — 4, HttpIntegrationTest — 37, StartupIntegrationTest — 3. Интеграционные тесты включают 100 параллельных HTTP-запросов, контроль целостности файлов, конфиденциальности и отказов адаптеров. Дополнительная проверка собранного JAR подтверждает, что сервис запускается после упаковки библиотек.
 
 Предупреждения Maven Shade о пересекающихся MANIFEST/LICENSE/NOTICE и module-info не остановили сборку. Проверенный запуск JAR подтверждает отсутствие блокирующей ошибки упаковки. Это не является проверкой Java module-path: приложение запускается как обычный classpath/fat jar.
+
+## Итоговый аудит в CI
+
+Полный процесс Java checks #13 для коммита 2b110af завершился успешно за 22 с: сборка и 62 теста, javac lint, 11 зависимостей, OpenAPI и три Mermaid-схемы. [Проверка](https://github.com/Delirious-58/review-classifier/actions/runs/47806306378), [PR #1](https://github.com/Delirious-58/review-classifier/pull/1). Повторная локальная нагрузка после исправлений: 600 запросов, 10 запросов/с, p95 6,75 мс, ошибок 0; docs/load-results-audit.json.
