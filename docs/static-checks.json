@@ -11,5 +11,8 @@
   "junit_tests": "PASSED_45_TESTS",
   "http_runtime": "PASSED_LOCAL_JAR_CHECK",
   "load_test": "PASSED_600_REQUESTS",
-  "github_publication": "NOT_DONE"
+  "github_publication": "DONE",
+  "openapi_full_validation": "PASSED_IN_GITHUB_ACTIONS",
+  "mermaid_validation": "PASSED_IN_GITHUB_ACTIONS_AND_PREVIEW",
+  "ci_run_url": "https://github.com/Delirious-58/review-classifier/actions/runs/47801420358"
 }
