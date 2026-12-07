@@ -8,7 +8,7 @@
 
 Сборка `mvn --batch-mode clean verify` успешно завершена 07.12.2026: **BUILD SUCCESS, 45 тестов, 0 ошибок, 0 провалов, 0 пропусков**. Результат подтверждён локальными XML-отчётами Surefire. Собранный JAR запущен отдельно на порте 18080: проверены health, обычный отзыв, критический отзыв и ошибочный запрос. Проверены структура файлов, XML Maven, синтаксис YAML и ссылки OpenAPI, исходные данные Excel и Python-скрипт нагрузки. Фактические результаты находятся в `docs/test-results.json` и `docs/verification.md`.
 
-GitHub Actions настроен; его удалённый результат появится после публикации в репозитории и запуска CI. Локальная успешная сборка не подменяет удалённую проверку.
+Удалённый GitHub Actions также прошёл: [Java checks #1](https://github.com/Delirious-58/review-classifier/actions/runs/47801420358), коммит `1829e38`. Java-сборка и тесты успешны, `docs/openapi.yaml is valid`, все три Mermaid-схемы прошли синтаксический разбор. Дополнительно подтверждено отображение всех трёх схем в GitHub Preview.
 
 Репозиторий: [Delirious-58/review-classifier](https://github.com/Delirious-58/review-classifier). CI выполняет Java-тесты, полноценную проверку OpenAPI через swagger-cli и синтаксический разбор трёх схем через Mermaid.
 
