@@ -41,6 +41,7 @@ class HttpIntegrationTest {
     private final HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
     private final AtomicBoolean failStore = new AtomicBoolean();
     private final AtomicBoolean failQueue = new AtomicBoolean();
+    private final AtomicBoolean failModel = new AtomicBoolean();
     private final StringBuffer logs = new StringBuffer();
     private Path results, queue;
 
@@ -67,7 +68,11 @@ class HttpIntegrationTest {
         var audit = new SafeAuditLog(logger);
         var counters = new Counters();
         var model = new DictionaryModel(Map.of("отличный", 2.0, "брак", -3.0), 0);
-        var useCase = new ClassifyReview(model, store, output, audit, counters);
+        Ports.Model modelPort = text -> {
+            if (failModel.get()) throw new IllegalStateException("private-model-path");
+            return model.predict(text);
+        };
+        var useCase = new ClassifyReview(modelPort, store, output, audit, counters);
         server = new ReviewServer(new ReviewServer.Settings("127.0.0.1", 0, 4, 100, 5000, 65536),
                 json, useCase, audit, counters);
         server.start();
@@ -130,7 +135,17 @@ class HttpIntegrationTest {
         "{\"reviewId\":\"id\",\"text\":null,\"rating\":2}",
         "{\"reviewId\":\"id\",\"text\":\" \",\"rating\":2}",
         "{\"reviewId\":\"id\",\"text\":\"x\",\"rating\":2,\"extra\":true}",
-        "{\"reviewId\":\"id\",\"text\":\"x\",\"rating\":2,\"rating\":5}"})
+        "{\"reviewId\":\"id\",\"text\":\"x\",\"rating\":2,\"rating\":5}",
+        "{\"text\":\"x\",\"rating\":2}",
+        "{\"reviewId\":\"id\",\"rating\":2}",
+        "{\"reviewId\":\"id\",\"text\":\"x\"}",
+        "{\"reviewId\":null,\"text\":\"x\",\"rating\":2}",
+        "{\"reviewId\":\"id\",\"text\":\"x\",\"rating\":null}",
+        "{\"reviewId\":\"id\",\"text\":5,\"rating\":2}",
+        "{\"reviewId\":\"id\",\"text\":\"x\",\"rating\":true}",
+        "{\"reviewId\":\"id\",\"text\":\"x\",\"rating\":2.0}",
+        "{\"reviewId\":\"id\",\"text\":\"x\",\"rating\":2147483648}",
+        "{\"reviewId\":\" \",\"text\":\"x\",\"rating\":2}"})
     void invalidRequestsDoNotWriteData(String body) throws Exception {
         var response = send(body);
         assertEquals(400, response.statusCode());
@@ -144,6 +159,37 @@ class HttpIntegrationTest {
         assertEquals(400, send(body("x".repeat(101), "a", 5)).statusCode());
         assertEquals(400, send(body("id", "a".repeat(5001), 5)).statusCode());
         assertEquals(1, Files.readAllLines(results).size());
+    }
+
+    @Test void validJsonWithCharsetIsTrimmedBeforeBusinessLogic() throws Exception {
+        var response = client.send(request(ReviewServer.CLASSIFY_PATH, "POST",
+                body("  trimmed-id  ", "  ОТЛИЧНЫЙ!  ", 2), "Application/JSON; charset=utf-8"),
+                HttpResponse.BodyHandlers.ofString());
+        assertEquals(200, response.statusCode());
+        var result = json.readTree(response.body());
+        assertEquals("trimmed-id", result.get("reviewId").textValue());
+        assertEquals("positive", result.get("sentiment").textValue());
+        assertTrue(result.get("critical").booleanValue());
+    }
+
+    @Test void modelFailureReturnsSafe500WithoutWritingAndThenRecovers() throws Exception {
+        failModel.set(true);
+        var response = send(body("model-failure", "Брак", 1));
+        assertEquals(500, response.statusCode());
+        assertFalse(response.body().contains("private-model-path"));
+        assertEquals("", Files.readString(results));
+        assertEquals("", Files.readString(queue));
+        failModel.set(false);
+        assertEquals(200, send(body("model-recovered", "Отличный", 5)).statusCode());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings={"/health", "/metrics"})
+    void monitoringEndpointsRejectPost(String path) throws Exception {
+        var response = client.send(request(path, "POST", "{}", "application/json"), HttpResponse.BodyHandlers.ofString());
+        assertEquals(405, response.statusCode());
+        assertEquals("GET", response.headers().firstValue("Allow").orElseThrow());
+        assertEquals("METHOD_NOT_ALLOWED", json.readTree(response.body()).get("code").textValue());
     }
 
     @Test void storageFailureReturnsSafe500ThenServerRecovers() throws Exception {
